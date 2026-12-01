@@ -440,7 +440,7 @@ details.fr-day[open]>summary{border-bottom:1px solid var(--line)}
 <script>
 /* =========================== CONFIGURATION =========================== */
 // Version de l'app (voir VERSIONS.md). Comparée à get-version pour proposer la MAJ.
-const APP_VERSION = "2.22.0"; // 2.22.0 = 🔢 Référentiels › Magasins G5 : correspondance « Magasin 08 » → code + nom (config/magasins_g5) ; au chargement d'un dispatch, un magasin inconnu est signalé « à installer » et s'installe sur place · 2.21.0 = 🎄 Sapins désactivés (Kelbongoo › Master › Réglages › Saisonnier, sapins/config/off) → onglet Sapins retiré du menu · 2.20.0 = 💬 Entrepôt PDP › Chat équipe Centrale : écrire à un opérateur connecté (Discussion ou À valider avec initiales), mêmes fils que le Master Kelbongoo · 2.19.0 = 🎨 Réglages › Design & thèmes : thème « Fêtes de fin d'année » (guirlande, neige légère, Père Noël sur l'accueil, cadeau à la validation), dessins faits main, animations coupables · 2.18.1 = 🔐 Base fermée : session 12 h expirée ou refus de la base → bandeau « Se reconnecter » (plus d'échec silencieux) · 2.18.0 = 2.18.0 = Enlèvements Rungis › 🔳 QR codes du jour : calendrier, détail par type et lieu, tout imprimer ou sélection (même étiquette que Kelbongoo V11.74, scan chauffeur) // 2.17.0 = Enlèvements Rungis refondus : 📅 calendrier coloré (vert OK / orange en cours / rouge problème) + détail du jour (photo, emplacement, qui, quand, chauffeur, BL) · ⚠️ À traiter · 📚 Historique recherchable · 💬 questions ↔ Rungis (réponse dans l'appli Kelbongoo › Espace Rungis) // 2.16.0 = Réception : ✖ retirer un fichier chargé par erreur (commande / BL, simple + multi) · facture PDF AGIDRA lue · réf. avec zéros en tête rapprochées (074128 = 74128) · fournisseur inconnu : lecture du PDF guidée par la commande (réf. fournisseur / EAN) // 2.15.0 = Picking : diagnostic ligne par ligne au chargement (bonne colonne quantité, doublons, EAN invalides, fournisseurs décalés) · Réception : Relais Vert traité comme Vitafrais (unités → colis G5) + contrôle avant envoi // 2.14.0 = Ménage : jour prévu sans pointage = pas passé (déduit) · « Fermé » = annulé par le magasin (payé) // 2.13.3 = Ménage : enregistrement fiable (délai max 60 s + message clair) · bouton « Mettre à jour le Sheet » // 2.13.2 = sécurité : jeton Google transmis seulement aux écrans de la Vue appli (message ciblé) // 2.13.1 = fiches : brouillon auto + alerte si le serveur n'enregistre pas · prix/passage annualisé · lien Google Sheet · lecture facture Équipage · Vue appli ne recharge plus toutes les 4 s // 2.13.0 = Fiches magasins (Référentiels) + Vue appli 3 vues (Centrale & ménage / Magasin admin multi / Réception multi, vue ordinateur) // 2.12.1 = URL Ménage branchée · 2.12.0 = menu façon Kelbongoo (groupes colorés) + onglet Ménage (passages, calendrier, factures prestataire) // 2.11.3 = Sapins : stock PDV (théorique) affiché dans Suivi + détail magasin // 2.11.2 = Sapins : mails @probon.fr remis (+ @probon.org en secours) // 2.11.0 = connexion sécurisée étape A (session responsable ouverte par le registre)
+const APP_VERSION = "2.22.1"; // 2.22.1 = 🔐 Ménage : plus de fenêtre « Session Google expirée » en boucle quand le compte n'est pas autorisé par le script Ménage (une seule reconnexion, jamais au chargement) · 2.22.0 = 🔢 Référentiels › Magasins G5 : correspondance « Magasin 08 » → code + nom (config/magasins_g5) ; au chargement d'un dispatch, un magasin inconnu est signalé « à installer » et s'installe sur place · 2.21.0 = 🎄 Sapins désactivés (Kelbongoo › Master › Réglages › Saisonnier, sapins/config/off) → onglet Sapins retiré du menu · 2.20.0 = 💬 Entrepôt PDP › Chat équipe Centrale : écrire à un opérateur connecté (Discussion ou À valider avec initiales), mêmes fils que le Master Kelbongoo · 2.19.0 = 🎨 Réglages › Design & thèmes : thème « Fêtes de fin d'année » (guirlande, neige légère, Père Noël sur l'accueil, cadeau à la validation), dessins faits main, animations coupables · 2.18.1 = 🔐 Base fermée : session 12 h expirée ou refus de la base → bandeau « Se reconnecter » (plus d'échec silencieux) · 2.18.0 = 2.18.0 = Enlèvements Rungis › 🔳 QR codes du jour : calendrier, détail par type et lieu, tout imprimer ou sélection (même étiquette que Kelbongoo V11.74, scan chauffeur) // 2.17.0 = Enlèvements Rungis refondus : 📅 calendrier coloré (vert OK / orange en cours / rouge problème) + détail du jour (photo, emplacement, qui, quand, chauffeur, BL) · ⚠️ À traiter · 📚 Historique recherchable · 💬 questions ↔ Rungis (réponse dans l'appli Kelbongoo › Espace Rungis) // 2.16.0 = Réception : ✖ retirer un fichier chargé par erreur (commande / BL, simple + multi) · facture PDF AGIDRA lue · réf. avec zéros en tête rapprochées (074128 = 74128) · fournisseur inconnu : lecture du PDF guidée par la commande (réf. fournisseur / EAN) // 2.15.0 = Picking : diagnostic ligne par ligne au chargement (bonne colonne quantité, doublons, EAN invalides, fournisseurs décalés) · Réception : Relais Vert traité comme Vitafrais (unités → colis G5) + contrôle avant envoi // 2.14.0 = Ménage : jour prévu sans pointage = pas passé (déduit) · « Fermé » = annulé par le magasin (payé) // 2.13.3 = Ménage : enregistrement fiable (délai max 60 s + message clair) · bouton « Mettre à jour le Sheet » // 2.13.2 = sécurité : jeton Google transmis seulement aux écrans de la Vue appli (message ciblé) // 2.13.1 = fiches : brouillon auto + alerte si le serveur n'enregistre pas · prix/passage annualisé · lien Google Sheet · lecture facture Équipage · Vue appli ne recharge plus toutes les 4 s // 2.13.0 = Fiches magasins (Référentiels) + Vue appli 3 vues (Centrale & ménage / Magasin admin multi / Réception multi, vue ordinateur) // 2.12.1 = URL Ménage branchée · 2.12.0 = menu façon Kelbongoo (groupes colorés) + onglet Ménage (passages, calendrier, factures prestataire) // 2.11.3 = Sapins : stock PDV (théorique) affiché dans Suivi + détail magasin // 2.11.2 = Sapins : mails @probon.fr remis (+ @probon.org en secours) // 2.11.0 = connexion sécurisée étape A (session responsable ouverte par le registre)
     // ============================================================
 // THÈMES DE FÊTES (Kelbongoo V11.78 · Console 2.19.0) — même module dans les deux applis
 //  • Thème choisi dans les Réglages (Aucun / Noël…). Rien n'est envoyé ailleurs : simple affichage.
@@ -6062,7 +6062,7 @@ const mnMoisFr=(m)=> new Date(m+"-15T12:00:00").toLocaleDateString("fr-FR",{mont
 const mnHH=(ms)=> ms? new Date(+ms).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"";
 const mnDM=(iso)=> iso.slice(8,10)+"/"+iso.slice(5,7);
 
-async function mnApi(action, extra){
+async function mnApi(action, extra, opt){ opt=opt||{};
   if(!mnReady()) throw new Error("Module Ménage pas encore branché : colle l'URL du script dans MENAGE_URL (console.html et magasin.html).");
   const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),60000);
   let j;
@@ -6070,12 +6070,19 @@ async function mnApi(action, extra){
     const txt=await r.text(); try{ j=JSON.parse(txt); }catch(e){ throw new Error("Réponse du serveur Ménage illisible (script pas déployé en « Tout le monde » ou erreur du script)."); } }
   catch(e){ if(e.name==="AbortError") throw new Error("Le serveur Ménage ne répond pas (plus de 60 s). Réessaie dans un instant."); if(/Failed to fetch|NetworkError|Load failed/i.test(e.message)) throw new Error("Pas de connexion au serveur Ménage."); throw e; }
   finally{ clearTimeout(to); }
-  if(j && j.auth===false){ const ok=await mnReauth(); if(ok) return mnApi(action, extra); throw new Error(j.error||"Session expirée"); }
+  // 2.22.1 — auth:false = soit jeton expiré (→ 1 reconnexion), soit compte non autorisé par le script Ménage (→ message, pas de fenêtre).
+  if(j && j.auth===false){
+    const expired=/expir|connexion google requise/i.test(String(j.error||""));
+    if(expired && !opt.silent && !opt.retried){ const ok=await mnReauth(); if(ok) return mnApi(action, extra, {retried:true}); }
+    throw new Error(expired?(j.error||"Session expirée"):("🔒 Ménage : "+(j.error||"compte non autorisé")+" — ajoute ce compte aux ADMIN_EMAILS du script « PRIBON Ménage »."));
+  }
   if(j && j.error) throw new Error(j.error);
   return j;
 }
 /* Le jeton Google dure 1 h : on redemande une connexion SANS recharger la console. */
-function mnReauth(){
+let MN_REAUTH=null;
+function mnReauth(){ if(MN_REAUTH) return MN_REAUTH; MN_REAUTH=mnReauth0().finally(()=>{ MN_REAUTH=null; }); return MN_REAUTH; }
+function mnReauth0(){
   return new Promise(res=>{
     const back=document.createElement("div"); back.className="modal-back";
     back.innerHTML=`<div class="modal-box" style="max-width:380px;text-align:center"><h2 style="margin:0 0 6px;font-size:17px">🔐 Session Google expirée</h2>
@@ -6088,7 +6095,7 @@ function mnReauth(){
       google.accounts.id.renderButton(back.querySelector("#mnGbtn"),{theme:"filled_blue",size:"large",text:"signin_with"}); }catch(e){ back.remove(); res(false); }
   });
 }
-async function menagePreload(){ if(!mnReady()) return; try{ MN.data=await mnApi("admin-mois",{mois:MN.mois}); mnCount(); }catch(e){} }
+async function menagePreload(){ if(!mnReady()) return; try{ MN.data=await mnApi("admin-mois",{mois:MN.mois},{silent:true}); mnCount(); }catch(e){} }
 function mnCount(){
   if(!MN.data) return; const d=MN.data; let n=0;
   const hier=new Date(Date.now()-864e5).toISOString().slice(0,10);
