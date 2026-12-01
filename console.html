@@ -395,6 +395,7 @@ details.fr-day[open]>summary{border-bottom:1px solid var(--line)}
       <div class="kgrp-h"><span class="kgrp-ic">🛠️</span><span class="kgrp-t">Référentiels &amp; outils</span></div>
       <button class="tab" data-tab="fourn" data-key="fourn"><span class="em">🏢</span><span class="lbl">Fournisseurs</span><span class="cnt" id="cnt-fourn"></span></button>
       <button class="tab" data-tab="fiches" data-key="fiches"><span class="em">🏪</span><span class="lbl">Fiches magasins</span><span class="cnt" id="cnt-fiches"></span></button>
+      <button class="tab" data-tab="magg5" data-key="magg5"><span class="em">🔢</span><span class="lbl">Magasins G5</span><span class="cnt" id="cnt-magg5"></span></button>
       <button class="tab" data-tab="appview" data-key="appview"><span class="em">📱</span><span class="lbl">Vue appli</span><span class="cnt" id="cnt-appview"></span></button>
       <button class="tab" data-tab="design" data-key="design"><span class="em">🎨</span><span class="lbl">Design &amp; thèmes</span><span class="cnt" id="cnt-design"></span></button>
     </div>
@@ -430,6 +431,7 @@ details.fr-day[open]>summary{border-bottom:1px solid var(--line)}
       <div id="tab-menage" class="hidden"></div>
       <div id="tab-fiches" class="hidden"></div>
       <div id="tab-design" class="hidden"></div>
+      <div id="tab-magg5" class="hidden"></div>
       <div id="tab-chat" class="hidden"></div>
     </div>
   </div>
@@ -438,7 +440,7 @@ details.fr-day[open]>summary{border-bottom:1px solid var(--line)}
 <script>
 /* =========================== CONFIGURATION =========================== */
 // Version de l'app (voir VERSIONS.md). Comparée à get-version pour proposer la MAJ.
-const APP_VERSION = "2.21.0"; // 2.21.0 = 🎄 Sapins désactivés (Kelbongoo › Master › Réglages › Saisonnier, sapins/config/off) → onglet Sapins retiré du menu · 2.20.0 = 💬 Entrepôt PDP › Chat équipe Centrale : écrire à un opérateur connecté (Discussion ou À valider avec initiales), mêmes fils que le Master Kelbongoo · 2.19.0 = 🎨 Réglages › Design & thèmes : thème « Fêtes de fin d'année » (guirlande, neige légère, Père Noël sur l'accueil, cadeau à la validation), dessins faits main, animations coupables · 2.18.1 = 🔐 Base fermée : session 12 h expirée ou refus de la base → bandeau « Se reconnecter » (plus d'échec silencieux) · 2.18.0 = 2.18.0 = Enlèvements Rungis › 🔳 QR codes du jour : calendrier, détail par type et lieu, tout imprimer ou sélection (même étiquette que Kelbongoo V11.74, scan chauffeur) // 2.17.0 = Enlèvements Rungis refondus : 📅 calendrier coloré (vert OK / orange en cours / rouge problème) + détail du jour (photo, emplacement, qui, quand, chauffeur, BL) · ⚠️ À traiter · 📚 Historique recherchable · 💬 questions ↔ Rungis (réponse dans l'appli Kelbongoo › Espace Rungis) // 2.16.0 = Réception : ✖ retirer un fichier chargé par erreur (commande / BL, simple + multi) · facture PDF AGIDRA lue · réf. avec zéros en tête rapprochées (074128 = 74128) · fournisseur inconnu : lecture du PDF guidée par la commande (réf. fournisseur / EAN) // 2.15.0 = Picking : diagnostic ligne par ligne au chargement (bonne colonne quantité, doublons, EAN invalides, fournisseurs décalés) · Réception : Relais Vert traité comme Vitafrais (unités → colis G5) + contrôle avant envoi // 2.14.0 = Ménage : jour prévu sans pointage = pas passé (déduit) · « Fermé » = annulé par le magasin (payé) // 2.13.3 = Ménage : enregistrement fiable (délai max 60 s + message clair) · bouton « Mettre à jour le Sheet » // 2.13.2 = sécurité : jeton Google transmis seulement aux écrans de la Vue appli (message ciblé) // 2.13.1 = fiches : brouillon auto + alerte si le serveur n'enregistre pas · prix/passage annualisé · lien Google Sheet · lecture facture Équipage · Vue appli ne recharge plus toutes les 4 s // 2.13.0 = Fiches magasins (Référentiels) + Vue appli 3 vues (Centrale & ménage / Magasin admin multi / Réception multi, vue ordinateur) // 2.12.1 = URL Ménage branchée · 2.12.0 = menu façon Kelbongoo (groupes colorés) + onglet Ménage (passages, calendrier, factures prestataire) // 2.11.3 = Sapins : stock PDV (théorique) affiché dans Suivi + détail magasin // 2.11.2 = Sapins : mails @probon.fr remis (+ @probon.org en secours) // 2.11.0 = connexion sécurisée étape A (session responsable ouverte par le registre)
+const APP_VERSION = "2.22.0"; // 2.22.0 = 🔢 Référentiels › Magasins G5 : correspondance « Magasin 08 » → code + nom (config/magasins_g5) ; au chargement d'un dispatch, un magasin inconnu est signalé « à installer » et s'installe sur place · 2.21.0 = 🎄 Sapins désactivés (Kelbongoo › Master › Réglages › Saisonnier, sapins/config/off) → onglet Sapins retiré du menu · 2.20.0 = 💬 Entrepôt PDP › Chat équipe Centrale : écrire à un opérateur connecté (Discussion ou À valider avec initiales), mêmes fils que le Master Kelbongoo · 2.19.0 = 🎨 Réglages › Design & thèmes : thème « Fêtes de fin d'année » (guirlande, neige légère, Père Noël sur l'accueil, cadeau à la validation), dessins faits main, animations coupables · 2.18.1 = 🔐 Base fermée : session 12 h expirée ou refus de la base → bandeau « Se reconnecter » (plus d'échec silencieux) · 2.18.0 = 2.18.0 = Enlèvements Rungis › 🔳 QR codes du jour : calendrier, détail par type et lieu, tout imprimer ou sélection (même étiquette que Kelbongoo V11.74, scan chauffeur) // 2.17.0 = Enlèvements Rungis refondus : 📅 calendrier coloré (vert OK / orange en cours / rouge problème) + détail du jour (photo, emplacement, qui, quand, chauffeur, BL) · ⚠️ À traiter · 📚 Historique recherchable · 💬 questions ↔ Rungis (réponse dans l'appli Kelbongoo › Espace Rungis) // 2.16.0 = Réception : ✖ retirer un fichier chargé par erreur (commande / BL, simple + multi) · facture PDF AGIDRA lue · réf. avec zéros en tête rapprochées (074128 = 74128) · fournisseur inconnu : lecture du PDF guidée par la commande (réf. fournisseur / EAN) // 2.15.0 = Picking : diagnostic ligne par ligne au chargement (bonne colonne quantité, doublons, EAN invalides, fournisseurs décalés) · Réception : Relais Vert traité comme Vitafrais (unités → colis G5) + contrôle avant envoi // 2.14.0 = Ménage : jour prévu sans pointage = pas passé (déduit) · « Fermé » = annulé par le magasin (payé) // 2.13.3 = Ménage : enregistrement fiable (délai max 60 s + message clair) · bouton « Mettre à jour le Sheet » // 2.13.2 = sécurité : jeton Google transmis seulement aux écrans de la Vue appli (message ciblé) // 2.13.1 = fiches : brouillon auto + alerte si le serveur n'enregistre pas · prix/passage annualisé · lien Google Sheet · lecture facture Équipage · Vue appli ne recharge plus toutes les 4 s // 2.13.0 = Fiches magasins (Référentiels) + Vue appli 3 vues (Centrale & ménage / Magasin admin multi / Réception multi, vue ordinateur) // 2.12.1 = URL Ménage branchée · 2.12.0 = menu façon Kelbongoo (groupes colorés) + onglet Ménage (passages, calendrier, factures prestataire) // 2.11.3 = Sapins : stock PDV (théorique) affiché dans Suivi + détail magasin // 2.11.2 = Sapins : mails @probon.fr remis (+ @probon.org en secours) // 2.11.0 = connexion sécurisée étape A (session responsable ouverte par le registre)
     // ============================================================
 // THÈMES DE FÊTES (Kelbongoo V11.78 · Console 2.19.0) — même module dans les deux applis
 //  • Thème choisi dans les Réglages (Aucun / Noël…). Rien n'est envoyé ailleurs : simple affichage.
@@ -859,6 +861,8 @@ function start(email){
     dbCentrale.ref("centrale_reception").on("value",snap=>{ centraleState.reception=snap.val()||{}; renderCentrale(); });
     dbCentrale.ref("ecarts_suivi").on("value",snap=>{ centraleState.ecartsSuivi=snap.val()||{}; renderCentrale(); });
     dbCentrale.ref("inventaire_vin").on("value",snap=>{ centraleState.inventaireVin=snap.val()||{}; renderInventaire(); });
+    // 2.22.0 — correspondances « Magasin NN » (G5) → code + nom, réglées dans Référentiels › Magasins G5
+    dbCentrale.ref("config/magasins_g5").on("value",snap=>{ MAG_G5_CFG=snap.val()||{}; magG5Changed(); });
     dbCentrale.ref("config/kbg_poids").on("value",snap=>{ centraleState.kbgPoids=snap.val()||{}; renderKbgPoids(); });
     dbCentrale.ref("config/kbg_produits").on("value",snap=>{ centraleState.kbgSite=snap.val()||{}; KBG_SITE=(centraleState.kbgSite&&centraleState.kbgSite.items)||{}; kbgRebuildRef(); renderKbgPoids(); });
     dbCentrale.ref("broadcasts").on("value",snap=>{ centraleState.broadcasts=snap.val()||{}; renderMsg(); });
@@ -890,10 +894,10 @@ function start(email){
   setInterval(()=>dashTick(false), 4000);
 }
 let ACTIVE_TAB="home", ACTIVE_KEY="home";
-const TAB_IDS=["home","multi","g5","centrale","rungis","sapins","inventaire","kbgpoids","fromage","blf","avoirs","suivi","msg","fourn","appview","menage","fiches","design","chat"];
+const TAB_IDS=["home","multi","g5","centrale","rungis","sapins","inventaire","kbgpoids","fromage","blf","avoirs","suivi","msg","fourn","appview","menage","fiches","design","chat","magg5"];
 const CRUMBS={ home:["Pilotage","Aujourd'hui"], suivi:["Pilotage","Suivi live"], multi:["Magasins","Chargement BL"], g5:["Magasins","Réceptions G5"], avoirs:["Magasins","Avoirs"], msg:["Magasins","Messages"],
   centrale:["Entrepôt PDP","Dispatch & Picking"], decoupe:["Fromage","Découpes par BL"], traca:["Fromage","Traçabilité lots"], fromage:["Fromage","Suivi fromage"], blf:["Fromage","BL fromage"], rungis:["Entrepôt PDP","Enlèvements Rungis"], rungisqr:["Entrepôt PDP","QR codes du jour"], sapins:["Entrepôt PDP","🎄 Sapins"], inventaire:["Entrepôt PDP","Inventaires"], kbgpoids:["Fromage","Poids Kelbongoo"],
-  fourn:["Référentiels & outils","Fournisseurs"], appview:["Référentiels & outils","Vue appli"], menage:["Magasins","Ménage"], fiches:["Référentiels & outils","Fiches magasins"], design:["Référentiels & outils","Design & thèmes"], chat:["Entrepôt PDP","Chat équipe Centrale"] };
+  fourn:["Référentiels & outils","Fournisseurs"], appview:["Référentiels & outils","Vue appli"], menage:["Magasins","Ménage"], fiches:["Référentiels & outils","Fiches magasins"], design:["Référentiels & outils","Design & thèmes"], magg5:["Référentiels & outils","Magasins G5"], chat:["Entrepôt PDP","Chat équipe Centrale"] };
 // v2.21.0 — 🎄 Sapins désactivés depuis Kelbongoo (Master › Réglages › Saisonnier) : sapins/config/off = true → onglet retiré
 function sapIsOff(){ const c=((centraleState&&centraleState.sapins)||{}).config||{}; return c.off===true; }
 function sapApplyOff(){
@@ -924,6 +928,7 @@ function switchTab(t, key){
   if(t==="menage") renderMenage();
   if(t==="fiches") renderFiches();
   if(t==="design") renderDesign();
+  if(t==="magg5") renderMagG5();
   if(t==="chat") renderChat();
   try{ kbThemeHome(t==="home"); }catch(e){}
   try{ window.scrollTo(0,0); }catch(e){}
@@ -1716,12 +1721,109 @@ function fracNum(v){ if(v==null||v==="") return 0; var s=String(v).trim(); var m
 const G5_STORE_MAP_C={ "01":"rob","03":"tol","98":"pdp","05":"bic","02":"bar","04":"bor","06":"ces","07":"cha","09":"for","10":"lil","11":"nca","12":"ncc","13":"pad","14":"pdc","17":"rom","18":"stb" };
 const NON_STORE_KW_C=new Set(["article","code article","code","ref","reference","ean","barcode","sku","designation","libelle","nom","produit","description","quantite","qte","qty","uvc","uc","cde","cde en uvc","commande en uvc","commande","cmd","cdt","pcb","colisage","conditionnement","recue","receptionnee","recu","reception","quantite receptionnee","quantites receptionnees","quantite cmd frs","quantite cmd","prix","tarif","poids","poids kg","kg","tva","pu","pu ht","pu ttc","ht","ttc","puht","putc","total","totale","totaux","totalite","montant","montant ht","montant tva","montant ttc","remise","taux","marge","coef","coeff","lot","dlc","ddm","fournisseur","frs","four","famille",""]);
 function parseG5CellC(v){ if(v===""||v==null) return 0; var s=v.toString().trim(); var lastSep=s.lastIndexOf("|||"); var numStr=lastSep>=0?s.substring(lastSep+3).trim():s; var um=numStr.match(/^(\d+)\s*u/); if(um) return parseInt(um[1],10); var n=parseFloat(numStr); return isNaN(n)?0:Math.round(n); }
+
+/* ===================== 2.22.0 — 🔢 MAGASINS G5 (correspondances) =====================
+   Les fichiers G5 ont des colonnes « Magasin 01 », « Magasin 08 »… Le n° est traduit en code magasin
+   (ROB, TOL…) pour le dispatch. Table par défaut G5_STORE_MAP_C + ajouts / corrections faits ici,
+   enregistrés dans la base Centrale : config/magasins_g5/<n°> = { code, nom, by, at }.
+   Un ajout console est prioritaire sur la table par défaut. */
+var MAG_G5_CFG={};
+var MAG_G5_FORM={ num:"", code:"", nom:"", err:"", ok:"" };
+function magG5Key(c){ c=String(c==null?"":c).trim().replace(/\s+/g,""); return /^\d$/.test(c)?"0"+c:c; }
+function magG5Map(){
+  const m={};
+  Object.keys(G5_STORE_MAP_C).forEach(k=>{ m[k]={ code:G5_STORE_MAP_C[k].toUpperCase(), nom:"", src:"defaut" }; });
+  Object.keys(MAG_G5_CFG||{}).forEach(k=>{ const v=MAG_G5_CFG[k]; if(v&&v.code) m[k]={ code:String(v.code).toUpperCase(), nom:v.nom||"", src:"console", by:v.by||"", at:v.at||0, over:!!G5_STORE_MAP_C[k] }; });
+  return m;
+}
+function magG5Changed(){
+  const D=cpdp&&cpdp.dispatch;
+  if(D&&D.wb&&!D.sent){ try{ D.parsed=parseDispatchExcel(D.wb); D.err=""; }catch(e){ D.err="Erreur : "+e.message; } try{ renderCPDPCard(); }catch(e){} }
+  if(ACTIVE_TAB==="magg5") renderMagG5();
+}
+// Vérifie puis enregistre une correspondance. Retourne un message d'erreur ou "".
+async function magG5Save(num, code, nom){
+  num=magG5Key(num); code=String(code||"").trim().toUpperCase(); nom=String(nom||"").trim();
+  if(!/^[0-9A-Za-z]{1,4}$/.test(num)) return "N° magasin invalide (ex. 08).";
+  if(!/^[A-Z0-9]{2,6}$/.test(code)) return "Code magasin : 2 à 6 lettres ou chiffres (ex. MTP).";
+  const m=magG5Map(); const other=Object.keys(m).find(k=>k!==num&&m[k].code===code);
+  if(other) return "Le code "+code+" est déjà utilisé par « Magasin "+other+" ». Choisis un autre code ou modifie d'abord « Magasin "+other+" ».";
+  if(!dbCentrale) return "Connexion Centrale indisponible.";
+  try{ await dbCentrale.ref("config/magasins_g5/"+num).set({ code, nom, by:ME_EMAIL||"", at:Date.now() }); }catch(e){ return "Erreur : "+e.message; }
+  return "";
+}
+// Depuis le cadre « à installer » du chargement dispatch
+async function magG5Install(num){
+  const c=document.getElementById("mg5c_"+num), n=document.getElementById("mg5n_"+num), e=document.getElementById("mg5e_"+num);
+  const err=await magG5Save(num, c&&c.value, n&&n.value);
+  if(err){ if(e) e.textContent=err; return; }
+  // le listener config/magasins_g5 relit le fichier tout seul
+}
+function magG5DispatchHTML(P){
+  const U=P.unknown||[];
+  const known=(P.storeColumns||[]).filter(c=>!c.needsNaming);
+  let h=known.length?`<div class="muted" style="font-size:11px;margin:4px 0 2px">Magasins reconnus : ${known.map(c=>`<b>${esc(c.code)}</b>${c.g5?`<small> (${esc(c.g5)})</small>`:""}`).join(" · ")}</div>`:"";
+  if(P.dup&&P.dup.length) h+=`<div class="err">⚠️ Deux colonnes du fichier → même code : ${esc(P.dup.join(", "))}. Corrige dans Référentiels › Magasins G5.</div>`;
+  if(!U.length) return h;
+  h+=`<div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff4e5;border:2px solid #f0a020">
+    <div style="font-weight:700;color:#8a4b00;margin-bottom:6px">⚠️ ${U.length} magasin${U.length>1?"s":""} à installer — envoi bloqué tant qu'il${U.length>1?"s ne sont":" n'est"} pas installé${U.length>1?"s":""}</div>
+    ${U.map(u=>{ const id=esc(u.g5||u.label); return `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-top:1px dashed #f3c27a">
+      <span style="min-width:110px"><b>${esc(u.label)}</b><br><small class="muted">${u.qty} u. · ${u.n} produit(s)</small></span>
+      ${u.g5?`<input id="mg5c_${id}" placeholder="Code (ex. MTP)" maxlength="6" style="width:110px;text-transform:uppercase"/>
+      <input id="mg5n_${id}" placeholder="Nom du magasin" style="flex:1;min-width:140px"/>
+      <button class="btn" style="background:#f0a020;color:#fff" onclick="magG5Install('${id}')">✓ Installer</button>
+      <div id="mg5e_${id}" style="width:100%;color:#b00020;font-size:12px"></div>`:`<small class="muted">colonne sans n° : renomme-la dans le fichier</small>`}
+    </div>`; }).join("")}
+    <div class="muted" style="font-size:11px;margin-top:4px">Enregistré une fois pour toutes (Référentiels › 🔢 Magasins G5) ; le fichier est relu tout seul.</div>
+  </div>`;
+  return h;
+}
+function magG5Edit(num){ const m=magG5Map()[num]||{}; MAG_G5_FORM={ num, code:m.code||"", nom:m.nom||"", err:"", ok:"" }; renderMagG5(); try{ document.getElementById("mg5f_code").focus(); }catch(e){} }
+async function magG5FormSave(){
+  const f=MAG_G5_FORM; f.num=document.getElementById("mg5f_num").value; f.code=document.getElementById("mg5f_code").value; f.nom=document.getElementById("mg5f_nom").value;
+  const err=await magG5Save(f.num,f.code,f.nom);
+  if(err){ f.err=err; f.ok=""; } else { MAG_G5_FORM={ num:"", code:"", nom:"", err:"", ok:"✓ Magasin "+magG5Key(f.num)+" → "+String(f.code).trim().toUpperCase()+" enregistré." }; }
+  renderMagG5();
+}
+async function magG5Remove(num){
+  const m=magG5Map()[num]; if(!m||m.src!=="console") return;
+  const msg=m.over?("Revenir à la correspondance par défaut pour « Magasin "+num+" » ("+G5_STORE_MAP_C[num].toUpperCase()+") ?"):("Supprimer « Magasin "+num+" » → "+m.code+" ?\n\nLes prochains fichiers le signaleront de nouveau « à installer ». Les dispatchs déjà envoyés ne changent pas.");
+  if(!confirm(msg)) return;
+  try{ await dbCentrale.ref("config/magasins_g5/"+num).remove(); }catch(e){ alert("Erreur : "+e.message); }
+}
+function renderMagG5(){
+  const el=document.getElementById("tab-magg5"); if(!el) return;
+  const m=magG5Map(); const keys=Object.keys(m).sort((a,b)=>(parseInt(a,10)||999)-(parseInt(b,10)||999)||a.localeCompare(b));
+  const f=MAG_G5_FORM;
+  el.innerHTML=`<div class="cx" style="max-width:820px">
+    <h2 style="margin:4px 0 6px">🔢 Magasins G5 — correspondances</h2>
+    <p style="color:#6b6760;margin:0 0 12px">Dans les fichiers de dispatch G5, les colonnes s'appellent « Magasin 01 », « Magasin 08 »… Ici on dit à quel magasin correspond chaque n°.
+      Un n° inconnu est signalé <b>« à installer »</b> au chargement du dispatch (Magasins › Chargement BL) et peut être installé directement là-bas.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px;border-radius:12px;background:#fff;border:1px solid #e4e0d8;margin-bottom:12px">
+      <label style="font-size:12px">N° G5<br><input id="mg5f_num" value="${esc(f.num)}" placeholder="08" maxlength="4" style="width:70px"/></label>
+      <label style="font-size:12px">Code<br><input id="mg5f_code" value="${esc(f.code)}" placeholder="MTP" maxlength="6" style="width:100px;text-transform:uppercase"/></label>
+      <label style="font-size:12px;flex:1;min-width:180px">Nom du magasin<br><input id="mg5f_nom" value="${esc(f.nom)}" placeholder="Pribon Montparnasse" style="width:100%"/></label>
+      <button class="btn btn-green" onclick="magG5FormSave()">💾 Enregistrer</button>
+      ${f.num||f.code||f.nom?`<button class="btn" onclick="MAG_G5_FORM={num:'',code:'',nom:'',err:'',ok:''};renderMagG5()">Annuler</button>`:""}
+      ${f.err?`<div style="width:100%;color:#b00020;font-size:13px">${esc(f.err)}</div>`:""}${f.ok?`<div style="width:100%;color:#2e7d32;font-size:13px">${esc(f.ok)}</div>`:""}
+    </div>
+    <table class="tbl" style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden">
+      <thead><tr style="text-align:left;background:#f3f1ec"><th style="padding:8px">Colonne fichier</th><th>Code</th><th>Nom</th><th>Origine</th><th></th></tr></thead>
+      <tbody>${keys.map(k=>{ const r=m[k]; return `<tr style="border-top:1px solid #eee">
+        <td style="padding:7px 8px">Magasin ${esc(k)}</td><td><b>${esc(r.code)}</b></td><td>${esc(r.nom||"")}</td>
+        <td><small class="muted">${r.src==="defaut"?"par défaut":((r.over?"modifié":"ajouté")+(r.at?" le "+new Date(r.at).toLocaleDateString("fr-FR"):"")+(r.by?" · "+esc(r.by):""))}</small></td>
+        <td style="text-align:right;white-space:nowrap;padding-right:8px"><button class="btn" style="padding:3px 8px;font-size:12px" onclick="magG5Edit('${esc(k)}')">✏️</button>
+          ${r.src==="console"?`<button class="btn" style="padding:3px 8px;font-size:12px" title="${r.over?"Revenir au défaut":"Supprimer"}" onclick="magG5Remove('${esc(k)}')">${r.over?"↩️":"🗑️"}</button>`:""}</td></tr>`; }).join("")}</tbody>
+    </table>
+    <p class="muted" style="font-size:12px;margin-top:10px">Le code s'affiche sur la tablette de la Centrale (dispatch palette). Changer une correspondance ne touche pas les dispatchs déjà envoyés.</p>
+  </div>`;
+}
 function parseDispatchExcel(workbook){
   const sheet=workbook.Sheets[workbook.SheetNames[0]];
   const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
   const isSigle=(s)=>/^[a-z0-9]{2,6}$/.test(s)&&!NON_STORE_KW_C.has(s);
   const detectStoreColumn=(cellRaw,cellNorm)=>{ if(!cellNorm) return null; if(NON_STORE_KW_C.has(cellNorm)) return null;
-    if(cellNorm.startsWith("magasin")){ const code=cellNorm.replace(/^magasin\s*/,"").trim(); const mapped=G5_STORE_MAP_C[code]; if(mapped){ const uc=mapped.toUpperCase(); return {code:uc,label:uc,needsNaming:false}; } return {code:"MAGASIN_"+code,label:"Magasin "+code,needsNaming:true,originalHeader:cellRaw}; }
+    if(cellNorm.startsWith("magasin")){ const num=magG5Key(cellNorm.replace(/^magasin\s*/,"")); const mm=magG5Map()[num]; if(mm){ return {code:mm.code,label:mm.code,nom:mm.nom||"",g5:num,needsNaming:false}; } return {code:"MAGASIN_"+num,label:"Magasin "+num,g5:num,needsNaming:true,originalHeader:String(cellRaw==null?"":cellRaw)}; }
     if(isSigle(cellNorm)){ const uc=cellNorm.toUpperCase(); return {code:uc,label:uc,needsNaming:false}; }
     const tokens=cellNorm.split(/[\s\-_()\/]+/).filter(Boolean); for(const t of tokens){ if(isSigle(t)){ const uc=t.toUpperCase(); return {code:uc,label:uc,needsNaming:false}; } } return null; };
   let headerIdx=-1,headers=null;
@@ -1753,7 +1855,17 @@ function parseDispatchExcel(workbook){
     const cmd=colMap.cmd!==undefined?parse(row[colMap.cmd]):recue;
     const colisage=colMap.colisage!==undefined?parseColisageC(row[colMap.colisage]):0;
     products.push({ article:colMap.article!==undefined?String(row[colMap.article]||"").trim():"", designation, cmd, recue, stores, colisage }); }
-  return { products, storeColumns: storeColumns.map(s=>s.def) };
+  // 2.22.0 — totaux par colonne ; une colonne « Magasin NN » inconnue et vide est ignorée (comme la Centrale) ;
+  // une colonne inconnue AVEC des quantités est remontée dans « unknown » → à installer avant l'envoi.
+  const tot={}, nprod={}; storeColumns.forEach(sc=>{ tot[sc.def.code]=0; nprod[sc.def.code]=0; });
+  products.forEach(p=>storeColumns.forEach(sc=>{ const q=p.stores[sc.def.code]||0; tot[sc.def.code]+=q; if(q) nprod[sc.def.code]++; }));
+  const kept=storeColumns.filter(sc=>!(sc.def.needsNaming&&tot[sc.def.code]===0));
+  const dropped=storeColumns.filter(sc=>kept.indexOf(sc)<0).map(sc=>sc.def.code);
+  if(dropped.length) products.forEach(p=>dropped.forEach(c=>{ delete p.stores[c]; }));
+  const unknown=kept.filter(sc=>sc.def.needsNaming).map(sc=>({ g5:sc.def.g5||"", label:sc.def.label, header:sc.def.originalHeader||sc.def.label, qty:tot[sc.def.code], n:nprod[sc.def.code] }));
+  // Deux colonnes du fichier sur le même code = quantités écrasées → on bloque.
+  const seen={}, dup=[]; kept.forEach(sc=>{ const c=sc.def.code; if(seen[c]) dup.push(c); seen[c]=1; });
+  return { products, storeColumns: kept.map(s=>s.def), unknown, dup };
 }
 function parseBdcColisageC(workbook){
   const sheet=workbook.Sheets[workbook.SheetNames[0]];
@@ -1982,8 +2094,9 @@ function renderCPDPCard(){
           <div class="drop ${D.bdc?'has':''}" style="border-color:#5e35b1;background:${D.bdc?'#efe9fb':'#f6f2fb'}" onclick="document.getElementById('cpdpBdcFile').click()">${D.bdc?('✓ colisage : '+D.bdc.count+' réf.'):'🧾 Charger le BDC (.xlsx)'}</div>
           <input id="cpdpBdcFile" type="file" accept=".xlsx,.xls" style="display:none" onchange="cpdpBdcFile(this.files[0])"/></div>
         ${D.parsed?`<div class="parse-note">📦 ${D.parsed.products.length} produit(s) · ${D.parsed.storeColumns.length} magasin(s) · ${dTot} u.${D.bdc?(' · colisage '+D.bdc.count+' réf.'):''}</div>`:''}
+        ${D.parsed?magG5DispatchHTML(D.parsed):''}
         ${D.err?`<div class="err">${esc(D.err)}</div>`:''}
-        <button class="btn btn-green btn-lg" onclick="cpdpSendDispatch()" ${(!D.parsed||D.sent)?'disabled':''} style="margin-top:6px">${D.sent?'🎉 Dispatch envoyé':'🚀 Envoyer le dispatch'}</button>
+        <button class="btn btn-green btn-lg" onclick="cpdpSendDispatch()" ${(!D.parsed||D.sent||(D.parsed.unknown&&D.parsed.unknown.length)||(D.parsed.dup&&D.parsed.dup.length))?'disabled':''} style="margin-top:6px">${D.sent?'🎉 Dispatch envoyé':'🚀 Envoyer le dispatch'}</button>
         `}
       </div>
       <!-- Découpe / BL Ugalait -->
@@ -2323,19 +2436,22 @@ async function deletePicking(sid){
 }
 
 async function cpdpDispatchFile(file){ if(!file) return; cpdp.dispatch.err=""; cpdp.dispatch.fileName=file.name||"dispatch";
-  try{ const buf=await file.arrayBuffer(); const wb=XLSX.read(buf,{type:"array"}); cpdp.dispatch.parsed=parseDispatchExcel(wb); cpdp.dispatch.sent=false; }
-  catch(e){ cpdp.dispatch.parsed=null; cpdp.dispatch.err="Erreur : "+e.message; } renderCPDPCard(); }
+  try{ const buf=await file.arrayBuffer(); const wb=XLSX.read(buf,{type:"array"}); cpdp.dispatch.wb=wb; cpdp.dispatch.parsed=parseDispatchExcel(wb); cpdp.dispatch.sent=false; }
+  catch(e){ cpdp.dispatch.wb=null; cpdp.dispatch.parsed=null; cpdp.dispatch.err="Erreur : "+e.message; } renderCPDPCard(); }
 async function cpdpBdcFile(file){ if(!file) return;
   try{ const buf=await file.arrayBuffer(); const wb=XLSX.read(buf,{type:"array"}); const map=parseBdcColisageC(wb); cpdp.dispatch.bdc=map.count>0?map:null; if(!map.count) cpdp.dispatch.err="BDC : aucun colisage détecté."; }
   catch(e){ cpdp.dispatch.err="Erreur BDC : "+e.message; } renderCPDPCard(); }
 async function cpdpSendDispatch(){
-  const D=cpdp.dispatch; if(!D.parsed) return; if(!D.supplier.trim()){ D.err="Indique le fournisseur."; renderCPDPCard(); return; }
+  const D=cpdp.dispatch; if(!D.parsed) return;
+  if(D.parsed.unknown&&D.parsed.unknown.length){ D.err="⚠️ "+D.parsed.unknown.map(u=>u.label).join(", ")+" à installer avant l'envoi (cadre orange ci-dessus)."; renderCPDPCard(); return; }
+  if(D.parsed.dup&&D.parsed.dup.length){ D.err="⚠️ Deux colonnes du fichier pointent sur le même magasin ("+D.parsed.dup.join(", ")+") : corrige la correspondance dans Référentiels › Magasins G5."; renderCPDPCard(); return; }
+  if(!D.supplier.trim()){ D.err="Indique le fournisseur."; renderCPDPCard(); return; }
   if(!dbCentrale){ D.err="Connexion centrale indisponible."; renderCPDPCard(); return; }
   let products=D.parsed.products; if(D.bdc) products=applyColisageC(products,D.bdc);
   const sup=D.supplier.trim(); const sid=stripAccentsC(sup).replace(/[^a-zA-Z0-9]/g,"_").toLowerCase()+"_"+Date.now();
-  try{ await dbCentrale.ref("dispatch/"+sid+"/meta").set({ supplier:sup, startedAt:Date.now(), products, storeColumns:D.parsed.storeColumns, createdBy:ME_EMAIL });
+  try{ await dbCentrale.ref("dispatch/"+sid+"/meta").set({ supplier:sup, startedAt:Date.now(), products, storeColumns:D.parsed.storeColumns.map(c=>{ const o={code:c.code,label:c.label,needsNaming:!!c.needsNaming}; if(c.nom) o.nom=c.nom; if(c.g5) o.g5=c.g5; return o; }), createdBy:ME_EMAIL });
     D.sent=true; D.err=""; renderCPDPCard(); alert("✓ Dispatch « "+sup+" » envoyé à l'app La Centrale PDP. Les préparateurs peuvent le rejoindre.");
-    setTimeout(()=>{ cpdp.dispatch={ supplier:"", parsed:null, fileName:"", bdc:null, bdcInfo:"", sent:false, err:"" }; renderCPDPCard(); },1500);
+    setTimeout(()=>{ cpdp.dispatch={ supplier:"", parsed:null, wb:null, fileName:"", bdc:null, bdcInfo:"", sent:false, err:"" }; renderCPDPCard(); },1500);
   }catch(e){ D.err="Erreur d'envoi : "+e.message; renderCPDPCard(); }
 }
 async function cpdpDecoupeFile(file){ if(!file) return; cpdp.decoupe.err=""; cpdp.decoupe.fileName=file.name||"decoupe";
